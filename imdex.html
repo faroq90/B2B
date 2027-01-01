@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Erbil Hub — B2B، تولید و خدمات</title>
+  <style>
+    :root {
+      --bg: #070d1a;
+      --panel: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #f59e0b;
+      --emerald: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 12%, rgba(245, 158, 11, 0.12), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 16px; }
+
+    header {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: clamp(1.2rem, 3vw, 1.75rem); }
+    header p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+    .lang-bar {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .lang-bar::-webkit-scrollbar { display: none; }
+    .lang-btn {
+      flex: 0 0 auto;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.8rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 680px) { .controls { grid-template-columns: 1fr; } }
+
+    input, select {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+    .chip {
+      flex: 0 0 auto;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 0.86rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .chip.ir-chip.active {
+      background: rgba(52, 211, 153, 0.2);
+      border-color: var(--emerald);
+    }
+
+    .pillar-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .pillar-card.ir-highlight {
+      border-color: rgba(52, 211, 153, 0.45);
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.14) inset;
+    }
+    .pillar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pillar-title { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.08rem; }
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--gold);
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      white-space: nowrap;
+    }
+
+    .sub-group { margin-top: 12px; }
+    .sub-title {
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin: 0 0 8px;
+      font-weight: 600;
+    }
+    .sub-title.ir-sub { color: var(--emerald); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .link-card {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      text-align: inherit;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .link-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .link-card.ir-card { border-color: rgba(52, 211, 153, 0.32); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .mini-count {
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+    .link-sub { font-size: 0.8rem; color: var(--muted); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .modal-head h2 { margin: 0; font-size: 1.08rem; }
+    .close-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+    .member-list { display: flex; flex-direction: column; gap: 8px; }
+    .member-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .member-item:hover { border-color: var(--accent); }
+    .member-meta { font-size: 0.78rem; color: var(--muted); }
+
+    footer {
+      margin-top: 20px;
+      padding: 16px 20px;
+      border-radius: 18px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: #7dd3fc; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1 id="t-title">Erbil Hub — B2B، تولید و خدمات</h1>
+        <p id="t-subtitle">شبکه تجاری، تولیدی و خدماتی اربیل و ارتباط با ایران</p>
+      </div>
+      <div class="lang-bar" role="group" aria-label="Language switcher">
+        <button class="lang-btn" data-lang="ku">کوردی</button>
+        <button class="lang-btn" data-lang="ar">العربية</button>
+        <button class="lang-btn active" data-lang="fa">فارسی</button>
+        <button class="lang-btn" data-lang="tr">Türkçe</button>
+        <button class="lang-btn" data-lang="en">English</button>
+      </div>
+    </header>
+
+    <div class="controls">
+      <input id="searchInput" type="search" placeholder="جست‌وجو در کسب‌وکارها..." />
+      <select id="pillarSelect"></select>
+    </div>
+
+    <div class="chips" id="chips"></div>
+    <div id="directoryRoot"></div>
+
+    <footer>
+      <div>
+        <span id="t-contact">ثبت کسب‌وکار و پشتیبانی:</span>
+        <a href="https://wa.me/9647504340441" target="_blank" rel="noopener">@FarooqHub</a>
+      </div>
+      <div dir="ltr">Tel: 07504340441</div>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h2 id="modalTitle">مراکز ثبت‌شده</h2>
+        <button class="close-btn" id="modalClose" type="button">✕</button>
+      </div>
+      <div class="member-list" id="modalList"></div>
+    </div>
+  </div>
+
+  <script>
+    const UI = {
+      fa: {
+        dir: "rtl",
+        title: "Erbil Hub — B2B، تولید و خدمات",
+        subtitle: "شبکه تجاری، تولیدی و خدماتی اربیل و ارتباط با ایران",
+        search: "جست‌وجو در کسب‌وکارها...",
+        all: "همه بخش‌ها",
+        iranOnly: "ایران: بازرگانی، پزشکی، زیارت و گردشگری",
+        contact: "ثبت کسب‌وکار و پشتیبانی:",
+        count: n => `${n} بخش`,
+        membersCount: n => n === 1 ? "۱ ثبت" : `${n} ثبت`,
+        openLink: "باز کردن ←",
+        emptyGroup: "هنوز عضوی در این بخش ثبت نشده است — برای ثبت در واتساپ پیام دهید."
+      },
+      ku: {
+        dir: "rtl",
+        title: "Erbil Hub — B2B، بەرهەمهێنان و خزمەتگوزاری",
+        subtitle: "کۆکەرەوەی بازرگانی، پیشەسازی و خزمەتگوزاری لە هەولێر و پەیوەندی لەگەڵ ئێران",
+        search: "گەڕان لە ناو کار و پیشەکان...",
+        all: "هەموو بەشەکان",
+        iranOnly: "ئێران: بازرگانی، پزیشکی، زیارەت و گەشتیاری",
+        contact: "تۆمارکردنی کار و پاڵپشتی:",
+        count: n => `${n} بەش`,
+        membersCount: n => `${n} تۆمار`,
+        openLink: "کردنەوە ←",
+        emptyGroup: "هێشتا هیچ تۆمارێک لەم بەشەدا نییە."
+      },
+      ar: {
+        dir: "rtl",
+        title: "Erbil Hub — B2B، الإنتاج والخدمات",
+        subtitle: "شبكة التجارة والإنتاج والخدمات في أربيل والربط مع إيران",
+        search: "ابحث عن نشاط أو متجر...",
+        all: "كل الأقسام",
+        iranOnly: "إيران: تجارة، طب، زيارة وسياحة",
+        contact: "تسجيل الأعمال والدعم:",
+        count: n => `${n} قسم`,
+        membersCount: n => `${n} مسجل`,
+        openLink: "فتح ←",
+        emptyGroup: "لا يوجد سجل في هذا القسم بعد."
+      },
+      tr: {
+        dir: "ltr",
+        title: "Erbil Hub — B2B, Üretim ve Hizmetler",
+        subtitle: "Erbil ticaret, üretim ve hizmet ağı + İran bağlantısı",
+        search: "İşletme veya mağaza ara...",
+        all: "Tüm bölümler",
+        iranOnly: "İran: Ticaret, Sağlık, Ziyaret ve Turizm",
+        contact: "İşletme kaydı ve destek:",
+        count: n => `${n} bölüm`,
+        membersCount: n => `${n} kayıt`,
+        openLink: "Aç →",
+        emptyGroup: "Bu bölümde henüz kayıt bulunmuyor."
+      },
+      en: {
+        dir: "ltr",
+        title: "Erbil Hub — B2B, Production & Services",
+        subtitle: "Erbil trade, production & services network + Iran desk",
+        search: "Search businesses...",
+        all: "All sections",
+        iranOnly: "Iran: Trade, Medical, Pilgrimage & Tourism",
+        contact: "Business listing & support:",
+        count: n => `${n} groups`,
+        membersCount: n => `${n} listed`,
+        openLink: "Open →",
+        emptyGroup: "No listings yet in this category."
+      }
+    };
+
+    const PILLARS = {
+      b2b: {
+        icon: "🏢",
+        fa: "B2B و تجارت عمده",
+        ku: "B2B و بازرگانی کۆ",
+        ar: "B2B والتجارة بالجملة",
+        tr: "B2B ve Toptan Ticaret",
+        en: "B2B & Wholesale Trade"
+      },
+      production: {
+        icon: "⚙️",
+        fa: "تولید و صنایع",
+        ku: "بەرهەمهێنان و پیشەسازی",
+        ar: "الإنتاج والصناعة",
+        tr: "Üretim ve Sanayi",
+        en: "Production & Industry"
+      },
+      services: {
+        icon: "🩺",
+        fa: "خدمات، پزشکی، حقوق و پست",
+        ku: "خزمەتگوزاری، پزیشکی، یاسا و پۆستە",
+        ar: "الخدمات والطب والقانون والبريد",
+        tr: "Hizmetler, Sağlık, Hukuk ve Kargo",
+        en: "Services, Medical, Legal & Postal"
+      },
+      iran_hub: {
+        icon: "🇮🇷",
+        isIran: true,
+        fa: "بخش ویژه ایران (بازرگانی، پزشکی، زیارت و گردشگری)",
+        ku: "بەشی تایبەتی ئێران (بازرگانی، پزیشکی، زیارەت و گەشتیاری)",
+        ar: "قسم إيران الخاص (تجارة، طب، زيارة وسياحة)",
+        tr: "İran Özel Bölümü (Ticaret, Sağlık, Ziyaret ve Turizm)",
+        en: "Iran Desk (Trade, Medical, Pilgrimage & Tourism)"
+      }
+    };
+
+    const SUBCATS = {
+      wholesale:    { pillar: "b2b",        fa: "تجارت، عمده‌فروشی و فروشگاه‌ها",                    ku: "بازرگانی کۆ و فرۆشگاکان",                          ar: "التجارة والمتاجر الكبرى",                    tr: "Toptan ve Mağazalar",                           en: "Wholesale & Retail" },
+      auto_trade:   { pillar: "b2b",        fa: "خودرو و بازرگانی مرتبط",                            ku: "ئۆتۆمبێل و بازرگانی",                             ar: "السيارات والتجارة",                          tr: "Otomotiv Ticareti",                             en: "Automotive Trade" },
+      mfg_local:    { pillar: "production", fa: "تولیدی و کارگاه‌های اربیل",                          ku: "بەرهەمهێنانی هەولێر",                             ar: "إنتاج وورش أربيل",                           tr: "Erbil Üreticileri",                             en: "Erbil Manufacturers" },
+      legal_srv:    { pillar: "services",   fa: "وکالت، حقوق و مشاوره حقوقی",                         ku: "پارێزەرایەتی، یاسا و ڕاوێژکاری یاسایی",            ar: "المحاماة والقانون والاستشارات القانونية",       tr: "Avukatlık, Hukuk ve Danışmanlık",               en: "Legal, Attorneys & Counsel" },
+      med_doctors:  { pillar: "services",   fa: "پزشکی و تخصص‌ها",                                   ku: "پزیشکی و پسپۆڕییەکان",                             ar: "الطب والتخصصات",                              tr: "Tıp ve Uzmanlıklar",                            en: "Medical & Specialties" },
+      med_beauty:   { pillar: "services",   fa: "زیبایی، پوست و لیزر",                                ku: "جوانکاری، پێست و لەیزەر",                          ar: "التجميل والجلدية والليزر",                    tr: "Estetik, Cilt ve Lazer",                        en: "Aesthetics, Skin & Laser" },
+      med_dental:   { pillar: "services",   fa: "دندان‌پزشکی و لابراتوار",                            ku: "ددانسازی و تاقیگە",                               ar: "طب الأسنان والمختبرات",                      tr: "Diş Hekimliği ve Laboratuvar",                  en: "Dentistry & Labs" },
+      med_natural:  { pillar: "services",   fa: "درمان سنتی و طبیعی",                                 ku: "چارەسەری نەریتی و سروشتی",                        ar: "العلاج التقليدي والطبيعي",                   tr: "Geleneksel ve Doğal Tedavi",                    en: "Traditional & Natural Care" },
+      postal:       { pillar: "services",   fa: "پست، کارگو و ارسال مرسوله",                         ku: "پۆستە و گەیاندنی مرسولە",                        ar: "البريد والشحن والطرود",                      tr: "Posta ve Kargo",                                en: "Postal & Cargo" },
+      general_srv:  { pillar: "services",   fa: "سایر خدمات تخصصی",                                  ku: "خزمەتگوزارییەکانی تر",                            ar: "خدمات أخرى",                                 tr: "Diğer Hizmetler",                               en: "Other Services" },
+      ir_med:       { pillar: "iran_hub",   irSub: true, fa: "پزشکی و کلینیک‌های ایران",                          ku: "پزیشکی و کلینیکەکانی ئێران",                        ar: "الطب والعيادات في إيران",                      tr: "İran Tıp ve Klinikleri",                        en: "Iran Medical & Clinics" },
+      ir_pilgrim:   { pillar: "iran_hub",   irSub: true, fa: "زیارت، هتل‌های مشهد و قم",                          ku: "زیارەت و هۆتێلەکانی مەشهەد و قوم",                 ar: "الزيارة وفنادق مشهد وقم",                      tr: "Ziyaret, Meşhed ve Kum Otelleri",               en: "Pilgrimage, Mashhad & Qom" },
+      ir_hotel:     { pillar: "iran_hub",   irSub: true, fa: "گردشگری و هتل‌های ایران",                           ku: "گەشتیاری و هۆتێلەکانی ئێران",                      ar: "السياحة والفنادق في إيران",                  tr: "İran Turizm ve Otelleri",                       en: "Iran Tourism & Hotels" },
+      ir_transport: { pillar: "iran_hub",   irSub: true, fa: "حمل‌ونقل و ترانسفر ایران",                          ku: "گواستنەوە و ترانسفێری ئێران",                      ar: "النقل والترانسفير في إيران",                  tr: "İran Ulaşım ve Transfer",                       en: "Iran Transport & Transfer" },
+      ir_trade:     { pillar: "iran_hub",   irSub: true, fa: "بازرگانی و صادرات ایران",                           ku: "بازرگانی و هەناردەی ئێران",                        ar: "التجارة والتصدير من إيران",                    tr: "İran Ticaret ve İhracat",                       en: "Iran Trade & Export" },
+      ir_mfg:       { pillar: "iran_hub",   irSub: true, fa: "تولیدکنندگان ایران",                                ku: "بەرهەمهێنەرانی ئێران",                             ar: "منتجو إيران",                                 tr: "İran Üreticileri",                              en: "Iran Manufacturers" }
+    };
+
+    const GROUPS = [
+      { id: "grp-furn",           region: "iq", sub: "mfg_local",        fa: "مبلمان و دکوراسیون",                 ku: "مۆبیلیات و دیکۆر",                 ar: "أثاث وديكور",                        tr: "Mobilya ve Dekorasyon",         en: "Furniture & Decor" },
+      { id: "grp-light",          region: "iq", sub: "mfg_local",        fa: "روشنایی و نورپردازی",                 ku: "ڕووناکی و ڕووناککردنەوە",          ar: "إضاءة وإنارة",                        tr: "Aydınlatma",                    en: "Lighting" },
+      { id: "grp-clth",           region: "iq", sub: "wholesale",        fa: "پوشاک",                               ku: "جلوبەرگ",                          ar: "ملابس",                               tr: "Giyim",                         en: "Clothing" },
+      { id: "grp-kids-all",       region: "iq", sub: "wholesale",        fa: "مادر، کودک و سیسمونی",                ku: "پێداویستی کۆرپە و منداڵ",            ar: "مستلزمات الرضع والأطفال",             tr: "Bebek ve Çocuk İhtiyaçları",    en: "Baby & Kids Essentials" },
+      { id: "grp-kids-wholesale", region: "iq", sub: "wholesale",        fa: "عمده‌فروشی لباس بچگانه (۰–۱۶ سال)",    ku: "کۆفرۆشی جلوبەرگی منداڵان (٠–١٦ ساڵ)", ar: "جملة ملابس الأطفال (٠–١٦ سنة)",       tr: "Çocuk Giyim Toptan (0–16 Yaş)",  en: "Kids Wholesale Clothing (0–16 yrs)" },
+      { id: "grp-poultry",        region: "iq", sub: "wholesale",        fa: "مرغ و ماکیان",                        ku: "مریشک و پەلەوەر",                   ar: "دواجن ومواشي",                        tr: "Tavuk ve Kümes Hayvanları",     en: "Poultry & Birds" },
+      { id: "grp-elec",           region: "iq", sub: "wholesale",        fa: "تجهیزات برقی",                         ku: "کەرەستەی کارەبایی",                 ar: "مستلزمات كهربائية",                  tr: "Elektrik Malzemeleri",          en: "Electrical" },
+      { id: "grp-tool",           region: "iq", sub: "wholesale",        fa: "ابزار و یراق",                          ku: "ئامراز و کەرەستە",                 ar: "عدد وأدوات",                         tr: "Hırdavat ve Aletler",           en: "Tools & Hardware" },
+      { id: "grp-car",            region: "iq", sub: "auto_trade",       fa: "خودرو",                               ku: "ئۆتۆمبێل",                          ar: "سيارات",                              tr: "Otomotiv",                      en: "Automotive" },
+
+      { id: "grp-legal",          region: "iq", sub: "legal_srv",        fa: "وکالت و مشاوره حقوقی",                 ku: "پارێزەرایەتی و ڕاوێژکاری",          ar: "محاماة واستشارات قانونية",            tr: "Avukatlık ve Hukuk",            en: "Law Offices & Legal" },
+      { id: "grp-med-doc",        region: "iq", sub: "med_doctors",      fa: "پزشکان متخصص و کلینیک",                ku: "پزیشکانی پسپۆڕ و کلینیک",            ar: "أطباء متخصصون وعيادات",               tr: "Uzman Doktorlar ve Klinikler",  en: "Specialist Doctors & Clinics" },
+      { id: "grp-med-bea",        region: "iq", sub: "med_beauty",       fa: "زیبایی، پوست و لیزر",                  ku: "جوانکاری، پێست و لەیزەر",           ar: "تجميل وجلدية وليزر",                  tr: "Estetik, Cilt ve Lazer",        en: "Aesthetics, Skin & Laser" },
+      { id: "grp-med-den",        region: "iq", sub: "med_dental",       fa: "دندان‌پزشکی و لابراتوار",              ku: "ددانسازی و تاقیگە",                 ar: "طب أسنان ومختبرات",                    tr: "Diş Hekimliği ve Laboratuvar",  en: "Dentistry & Labs" },
+      { id: "grp-med-nat",        region: "iq", sub: "med_natural",      fa: "درمان سنتی و طبیعی",                   ku: "سەنتەری چارەسەری سروشتی",          ar: "مركز العلاج الطبيعي",                 tr: "Doğal Tedavi Merkezi",          en: "Natural Care Center" },
+      { id: "grp-postal",         region: "iq", sub: "postal",           fa: "پست، کارگو و ارسال مرسوله",             ku: "پۆستە و گەیاندنی مرسولە",           ar: "البريد والشحن والطرود",               tr: "Posta ve Kargo",                en: "Postal & Cargo" },
+      { id: "grp-general-srv",    region: "iq", sub: "general_srv",      fa: "خدمات عمومی و توزیع",                  ku: "خزمەتگوزاریی گشتی و دابەشکردن",      ar: "خدمات عامة وتوزيع",                   tr: "Genel Hizmetler ve Dağıtım",    en: "General Services & Distribution" },
+      { id: "grp-fit",            region: "iq", sub: "general_srv",      fa: "ورزشی و بدنسازی",                      ku: "وەرزش و لەشجوانی",                  ar: "لياقة ورياضة",                       tr: "Spor ve Fitness",               en: "Fitness" },
+      { id: "grp-flwr",           region: "iq", sub: "general_srv",      fa: "گل و گیاه",                            ku: "گوڵ و ڕووەک",                      ar: "زهور ونباتات",                       tr: "Çiçek ve Bitki",                en: "Flowers" },
+      { id: "grp-pet",            region: "iq", sub: "general_srv",      fa: "پت و ملزومات",                         ku: "پێداویستی ئاژەڵان",                ar: "مستلزمات الحيوانات",                 tr: "Evcil Hayvan Ürünleri",         en: "Pets" },
+
+      { id: "grp-ir-med",         region: "ir", sub: "ir_med",           fa: "پزشکی و زیبایی ایران",                 ku: "پزیشکی و جوانکاری ئێران",            ar: "الطب والتجميل في إيران",               tr: "İran Tıp ve Estetik",           en: "Iran Medical & Aesthetics" },
+      { id: "grp-ir-pil",         region: "ir", sub: "ir_pilgrim",       fa: "هتل‌های زیارتی مشهد و قم",              ku: "هۆتێلەکانی مەشهەد و قوم",          ar: "فنادق مشهد وقم",                      tr: "Meşhed ve Kum Otelleri",        en: "Mashhad & Qom Stays" },
+      { id: "grp-ir-hot",         region: "ir", sub: "ir_hotel",         fa: "هتل‌ها و اقامتگاه‌ها",                 ku: "هۆتێل و مانەوە",                    ar: "فنادق وإقامة",                        tr: "Oteller ve Konaklama",          en: "Hotels & Stays" },
+      { id: "grp-ir-trn",         region: "ir", sub: "ir_transport",     fa: "ترانسفر و کرایه خودرو",                ku: "ترانسفێر و ئۆتۆمبێل",               ar: "ترانسفير وتأجير سيارات",               tr: "Transfer ve Araç Kiralama",     en: "Transfers & Rentals" },
+      { id: "grp-ir-trd",         region: "ir", sub: "ir_trade",         fa: "بازرگانی و صادرات",                     ku: "بازرگانی و هەناردە",                 ar: "تجارة وتصدير",                        tr: "Ticaret ve İhracat",            en: "Trade & Export" },
+      { id: "grp-ir-mfg",         region: "ir", sub: "ir_mfg",           fa: "تولیدکنندگان ایران",                    ku: "بەرهەمهێنەرانی ئێران",              ar: "منتجو إيران",                         tr: "İran Üreticileri",              en: "Iran Manufacturers" }
+    ];
+
+    const MEMBERS = [
+      { id: "furn-erbil-001",      group: "grp-furn",           url: "https://faroq90.github.io/Furniture-erbil/",     title: "Furniture Erbil",          sub: "مبلمان و دکوراسیون اربیل" },
+      { id: "light-erbil-001",     group: "grp-light",          url: "https://faroq90.github.io/Light-Erbil/",         title: "Light Erbil",              sub: "روشنایی و نورپردازی اربیل" },
+      { id: "clth-clothing-001",   group: "grp-clth",           url: "https://faroq90.github.io/Clothing/",            title: "Clothing Erbil",           sub: "پوشاک اربیل" },
+      { id: "kids-patmat-001",     group: "grp-kids-all",       url: "https://faroq90.github.io/Pat-Mat/",             title: "Pat-Mat",                  sub: "پوشاک، پێداویستی کۆرپە و اسباب‌بازی" },
+      { id: "kids-clothing-001",   group: "grp-kids-wholesale", url: "https://faroq90.github.io/Kids-/",               title: "Kids Wholesale",           sub: "عمده‌فروشی لباس بچگانه (۰–۱۶ سال)" },
+      { id: "poultry-mrishk-001",  group: "grp-poultry",        url: "https://faroq90.github.io/mrishk-kurdistan/",    title: "Mrishk Kurdistan",         sub: "مرغ و ماکیان کردستان" },
+      { id: "elec-electrical-001", group: "grp-elec",           url: "https://faroq90.github.io/Electrical/",          title: "Electrical",               sub: "تجهیزات برقی" },
+      { id: "tool-erbil-001",      group: "grp-tool",           url: "https://faroq90.github.io/Tool/",                title: "Tool",                     sub: "ابزار و یراق" },
+      { id: "car-erbil-001",       group: "grp-car",            url: "https://faroq90.github.io/Car-erbil/",         title: "Car Erbil",                sub: "خودرو اربیل" },
+
+      { id: "legal-jamil-001",     group: "grp-legal",          url: "https://faroq90.github.io/Jamil-mohamad/",       title: "جمیل محمد کمو ارگوشی",    sub: "دفتر وکالت و مشاوره حقوقی • اربیل" },
+      { id: "med-clinic-001",      group: "grp-med-doc",        url: "https://faroq90.github.io/erbil-clinic-demo/",   title: "Erbil Clinic Demo",        sub: "کلینیک و خدمات پزشکی اربیل" },
+      { id: "med-beauty-001",      group: "grp-med-bea",        url: "https://faroq90.github.io/Kamaliyat/",           title: "Kamaliyat",                sub: "زیبایی، پوست و لیزر" },
+      { id: "med-nat-fakher-001",  group: "grp-med-nat",        url: "https://faroq90.github.io/erbil-clinic-demo/",   title: "فاخر بۆ چارەسەری سروشتی", sub: "مرکز درمان طبیعی • اربیل" },
+      { id: "postal-saman-001",    group: "grp-postal",         url: "https://faroq90.github.io/saman-post/",          title: "Saman Post",               sub: "پست، کارگو و ارسال مرسوله" },
+      { id: "srv-khzmatozari-001", group: "grp-general-srv",    url: "https://faroq90.github.io/Khzmatozari--erbil/",  title: "Khzmatozari Erbil",        sub: "خدمات عمومی و توزیع اربیل" },
+      { id: "fit-fitness-001",     group: "grp-fit",            url: "https://faroq90.github.io/fitness/",             title: "Fitness",                  sub: "ورزشی و بدنسازی" },
+      { id: "flwr-flower-001",     group: "grp-flwr",           url: "https://faroq90.github.io/Flower/",              title: "Flower",                   sub: "گل و گیاه" }
+    ];
+
+    let currentLang = "fa";
+    let currentPillar = "ALL";
+
+    const searchInput = document.getElementById("searchInput");
+    const pillarSelect = document.getElementById("pillarSelect");
+    const chipsEl = document.getElementById("chips");
+    const rootEl = document.getElementById("directoryRoot");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalList = document.getElementById("modalList");
+    const modalClose = document.getElementById("modalClose");
+
+    function openGroupModal(group) {
+      const u = UI[currentLang];
+      const list = MEMBERS.filter(m => m.group === group.id);
+      modalTitle.textContent = group[currentLang];
+      if (!list.length) {
+        modalList.innerHTML = `<a class="member-item" href="https://wa.me/9647504340441" target="_blank" rel="noopener"><span>${u.emptyGroup}</span><span>@FarooqHub</span></a>`;
+      } else {
+        modalList.innerHTML = list.map(m => `
+          <a class="member-item" href="${m.url}" target="_blank" rel="noopener noreferrer">
+            <div>
+              <strong>${m.title}</strong>
+              <div class="member-meta">${m.sub}</div>
+            </div>
+            <span>${u.openLink}</span>
+          </a>
+        `).join("");
+      }
+      modalBackdrop.classList.add("open");
+      modalBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function closeGroupModal() {
+      modalBackdrop.classList.remove("open");
+      modalBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    modalClose.addEventListener("click", closeGroupModal);
+    modalBackdrop.addEventListener("click", e => { if (e.target === modalBackdrop) closeGroupModal(); });
+
+    function setLang(lang) {
+      currentLang = lang;
+      const u = UI[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = u.dir;
+
+      document.getElementById("t-title").textContent = u.title;
+      document.getElementById("t-subtitle").textContent = u.subtitle;
+      document.getElementById("t-contact").textContent = u.contact;
+      searchInput.placeholder = u.search;
+
+      document.querySelectorAll(".lang-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+
+      rebuildControls();
+      render();
+    }
+
+    function rebuildControls() {
+      const u = UI[currentLang];
+      pillarSelect.innerHTML = `<option value="ALL">${u.all}</option>`;
+      chipsEl.innerHTML = "";
+
+      const addFilter = (value, label, isIran = false) => {
+        const opt = document.createElement("option");
+        opt.value = value;
+        opt.textContent = label;
+        if (currentPillar === value) opt.selected = true;
+        pillarSelect.appendChild(opt);
+
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "chip" + (isIran ? " ir-chip" : "") + (currentPillar === value ? " active" : "");
+        chip.textContent = label;
+        chip.onclick = () => { currentPillar = value; pillarSelect.value = value; render(); };
+        chipsEl.appendChild(chip);
+      };
+
+      addFilter("ALL", `✨ ${u.all}`);
+      Object.entries(PILLARS).forEach(([key, p]) => {
+        const label = key === "iran_hub" ? `🇮🇷 ${u.iranOnly}` : `${p.icon} ${p[currentLang]}`;
+        addFilter(key, label, Boolean(p.isIran));
+      });
+    }
+
+    function render() {
+      const u = UI[currentLang];
+      const q = searchInput.value.trim().toLowerCase();
+
+      const keys = ["ALL", ...Object.keys(PILLARS)];
+      Array.from(chipsEl.children).forEach((chip, idx) => {
+        chip.classList.toggle("active", currentPillar === keys[idx]);
+      });
+
+      rootEl.innerHTML = "";
+
+      Object.entries(PILLARS).forEach(([pKey, p]) => {
+        if (currentPillar !== "ALL" && currentPillar !== pKey) return;
+
+        const subEntries = Object.entries(SUBCATS)
+          .filter(([, s]) => s.pillar === pKey)
+          .map(([sKey, s]) => {
+            const list = GROUPS.filter(g => {
+              if (g.sub !== sKey) return false;
+              if (!q) return true;
+              const memberText = MEMBERS.filter(m => m.group === g.id).map(m => `${m.title} ${m.sub}`).join(" ");
+              const hay = `${g.fa} ${g.ku} ${g.ar} ${g.tr} ${g.en} ${s.fa} ${s.ku} ${s.ar} ${s.tr} ${s.en} ${memberText}`.toLowerCase();
+              return hay.includes(q);
+            });
+            return { sKey, s, list };
+          })
+          .filter(x => x.list.length > 0);
+
+        const total = subEntries.reduce((acc, x) => acc + x.list.length, 0);
+        if (!total) return;
+
+        const card = document.createElement("section");
+        card.className = "pillar-card" + (p.isIran ? " ir-highlight" : "");
+        card.innerHTML = `
+          <div class="pillar-head">
+            <div class="pillar-title"><span>${p.icon}</span><span>${p[currentLang]}</span></div>
+            <span class="badge">${u.count(total)}</span>
+          </div>
+          ${subEntries.map(({ s, list }) => `
+            <div class="sub-group">
+              <h3 class="sub-title ${s.irSub ? "ir-sub" : ""}">${s[currentLang]}</h3>
+              <div class="grid">
+                ${list.map(g => {
+                  const count = MEMBERS.filter(m => m.group === g.id).length;
+                  return `
+                    <button type="button" class="link-card ${g.region === "ir" ? "ir-card" : ""}" data-group-id="${g.id}">
+                      <div class="card-top">
+                        <strong>${g[currentLang]}</strong>
+                        <span class="mini-count">${u.membersCount(count)}</span>
+                      </div>
+                      <span class="link-sub">${g.en}${g.region === "ir" ? " • IR" : ""}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `).join("")}
+        `;
+
+        card.querySelectorAll("[data-group-id]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const grp = GROUPS.find(x => x.id === btn.dataset.groupId);
+            if (grp) openGroupModal(grp);
+          });
+        });
+
+        rootEl.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => setLang(btn.dataset.lang));
+    });
+    pillarSelect.addEventListener("change", () => { currentPillar = pillarSelect.value; render(); });
+    searchInput.addEventListener("input", render);
+
+    setLang("fa");
+  </script>
+</body>
+</html>
